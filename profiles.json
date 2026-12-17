@@ -1,0 +1,20 @@
+[
+  {
+    "id": "sharan", "name": "Sharan", "folder": "Sharan",
+    "reads": ["Sharan", "Shared"],
+    "topics": ["Symptoms", "Conditions", "Medicines", "Lab Results", "Diet", "Fitness", "Doctors", "Open Items", "Log"],
+    "ask": ["Which of my tests are overdue?", "What can I eat for dinner tonight?", "Summarize my blood sugar history"]
+  },
+  {
+    "id": "shree", "name": "Shree", "folder": "Shree",
+    "reads": ["Shree", "Baby", "Shared"],
+    "topics": ["Symptoms", "Conditions", "Pregnancy", "Medicines", "Lab Results", "Diet", "Fitness", "Doctors", "Open Items", "Log"],
+    "ask": ["What should I ask at the next visit?", "List my medicines and what each is for", "Which warning signs need the hospital?"]
+  },
+  {
+    "id": "baby", "name": "Baby", "folder": "Baby",
+    "reads": ["Baby", "Shree/Shree Pregnancy.md", "Shree/Shree Medicines.md", "Shree/Shree Safety Rules.md"],
+    "topics": ["Scans", "Timeline", "Symptoms", "Conditions", "Medicines", "Lab Results", "Growth", "Vaccines", "Feeding", "Doctors", "Open Items", "Log"],
+    "ask": ["How many weeks along is Baby today?", "What did the last scan show?", "Which scans are missing from the notes?"]
+  }
+]

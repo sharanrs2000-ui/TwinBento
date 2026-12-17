@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-person="sharan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="light dark">
+<title>Health</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="icon-btn menu" id="menu" aria-label="Chats" aria-expanded="false" aria-controls="rail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <nav class="people" id="people" aria-label="Whose health notes"></nav>
+  <button class="icon-btn gear" id="open-settings-top" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.5"/><circle cx="8" cy="16" r="2.5"/></svg></button>
+</header>
+<aside class="rail" id="rail" aria-label="Chats">
+  <button class="new" id="new-chat">New chat</button>
+  <ul class="chats" id="chats"></ul>
+  <button class="settings-btn" id="open-settings"><span>Settings</span><span class="model" id="model-label"></span></button>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+<main class="main">
+  <div class="scroll" id="scroll"><div class="thread" id="thread"></div></div>
+  <form class="composer" id="composer">
+    <div class="box">
+      <label class="sr" for="input" id="input-label">Question</label>
+      <textarea id="input" rows="1" maxlength="20000" enterkeyhint="send"></textarea>
+      <button class="send" id="send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M12 19V5M6 11l6-6 6 6"/><rect class="stop" x="7" y="7" width="10" height="10" rx="2"/></svg></button>
+    </div>
+    <p class="fine">Health notes, not medical advice. In an emergency, go to hospital or call 112.</p>
+  </form>
+</main>
+<div class="sr" id="announce" role="status" aria-live="polite"></div>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <form method="dialog" class="sheet" id="settings-form">
+    <header><h2 id="settings-title">Settings</h2><button class="icon-btn" value="close" aria-label="Close settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <fieldset class="seg"><legend>Answer with</legend>
+      <label><input type="radio" name="provider" value="anthropic"><span>Claude</span></label>
+      <label><input type="radio" name="provider" value="openai"><span>OpenAI</span></label>
+    </fieldset>
+    <div class="field">
+      <label for="key" id="key-label">API key</label>
+      <div class="row"><input id="key" type="password" autocomplete="off" spellcheck="false" data-1p-ignore><button type="button" class="btn" id="save-key">Save key</button></div>
+      <p class="hint" id="key-hint"></p>
+    </div>
+    <div class="field">
+      <label for="model">Model</label>
+      <select id="model"></select>
+      <p class="hint" id="model-hint"></p>
+    </div>
+    <fieldset class="seg"><legend>Thinking</legend>
+      <label><input type="radio" name="effort" value="low"><span>Quick</span></label>
+      <label><input type="radio" name="effort" value="medium"><span>Balanced</span></label>
+      <label><input type="radio" name="effort" value="high"><span>Thorough</span></label>
+    </fieldset>
+    <label class="switch"><span><b>Search the web</b><small>For anything the notes cannot answer. Costs a little more.</small></span><input type="checkbox" role="switch" id="web"></label>
+    <p class="hint privacy">Your question and the matching parts of the notes go to the provider you choose. Keys and chats stay on this Mac, outside the vault.</p>
+    <p class="err" id="settings-err" role="alert"></p>
+  </form>
+</dialog>
+</body>
+</html>
